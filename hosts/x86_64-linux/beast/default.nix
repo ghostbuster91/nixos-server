@@ -105,8 +105,13 @@
       # Desktop-only tooling: beast is the only host anything is developed on.
       # cellar prints the public API of a JVM dependency, so an agent can look
       # a signature up instead of guessing it (see the input in flake.nix).
+      # Common CLI workhorses for agents and interactive work (jq & curl come
+      # from system-user.nix; ripgrep & fd come from homeModules.base).
       home.packages = [
         inputs.cellar.packages.${pkgs.stdenv.hostPlatform.system}.default
+        pkgs.gh
+        pkgs.python3
+        pkgs.unzip
       ];
     };
     extraSpecialArgs = { inherit username inputs pkgs-unstable; };

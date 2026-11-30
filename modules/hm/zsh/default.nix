@@ -134,6 +134,24 @@ in
         export FZF_CTRL_T_OPTS="--ansi --preview '${pkgs.bat}/bin/bat --style=numbers --color=always --line-range :500 {}'"
         export FZF_DEFAULT_COMMAND="${pkgs.fd}/bin/fd --type f --hidden --exclude .git --exclude node_modules --exclude '*.class'";
       '')
+      (lib.mkAfter ''
+        # OSC 133 shell integration for Iskra. Must run after `eval "$(starship init zsh)"`
+        # (added by Home Manager at default priority 1000).
+        _iskra_precmd() {
+          local rc=$?
+          if (( _iskra_cmd_running )); then
+            printf '\e]133;D;%s\a' "$rc"
+            _iskra_cmd_running=0
+          fi
+          printf '\e]133;A\a'
+        }
+        _iskra_preexec() {
+          _iskra_cmd_running=1
+          printf '\e]133;C\a'
+        }
+        precmd_functions+=(_iskra_precmd)
+        preexec_functions+=(_iskra_preexec)
+      '')
     ];
     history = { extended = true; };
     shellAliases = {

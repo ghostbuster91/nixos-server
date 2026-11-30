@@ -203,3 +203,7 @@ With **deploy-rs this is fatal**: `autoRollback`/`magicRollback` see the failed 
   ```
 
 After that one boot the mount persists across subsequent live switches, so ordinary `deploy .#<H>` works from then on — the reboot is a one-time cost of introducing the persist dir, not a per-change requirement. No config change fixes this; it's inherent to adding the mount. (A stray skeleton left on the root fs by a failed switch is harmless — it vanishes on the next boot's root rollback.)
+
+### Home Assistant (`ha-mcp`)
+
+- `ha_config_get_automation` expects the automation's config `id` (`attributes.id` from `ha_get_state`), **not** its `entity_id` (`automation.<slug>`), which fails with `RESOURCE_NOT_FOUND`. For Nix-managed automations, read `modules/nixos/ha/automations.nix` directly.
