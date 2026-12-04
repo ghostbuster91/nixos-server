@@ -1,5 +1,6 @@
 {
   flake.nixosModules = {
+    android = ./android.nix;
     grafana = ./grafana;
     prometheus-server = ./prometheus/server.nix;
     prometheus-client = ./prometheus/client.nix;
