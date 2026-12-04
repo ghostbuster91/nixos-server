@@ -20,6 +20,7 @@ let
   # briefly unavailable during a deploy while networking reconverges.
   authHost = "auth.${config.homelab.ext-domain}";
   waitForDns = import ./lib/wait-for-dns.nix { inherit pkgs lib; };
+  waitForTcp = import ./lib/wait-for-tcp.nix { inherit pkgs lib; };
 in
 {
   options.meta.oauth2-proxy = {
@@ -179,9 +180,11 @@ in
         RuntimeDirectoryMode = "0750";
         UMask = "007"; # TODO remove once https://github.com/oauth2-proxy/oauth2-proxy/issues/2141 is fixed
         RestartSec = "60"; # Retry every minute
-        # Block startup until the OIDC issuer resolves so a transient MagicDNS
-        # miss during a deploy can't fail activation and trigger a rollback.
-        ExecStartPre = waitForDns authHost;
+        # Block startup until the OIDC issuer resolves *and* accepts
+        # connections, so a transient MagicDNS miss or a not-yet-reattached
+        # tailnet address during a deploy can't fail activation and trigger a
+        # rollback (see lib/wait-for-tcp.nix for why DNS alone isn't enough).
+        ExecStartPre = [ (waitForDns authHost) (waitForTcp authHost 443) ];
       };
     };
 
