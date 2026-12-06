@@ -2,6 +2,10 @@
 
   programs.git = {
     enable = true;
+    ignores = [
+      "**/.claude/settings.local.json"
+      "**/.claude/worktrees/"
+    ];
     settings = {
       user = {
         name = "ghostbuster91";
