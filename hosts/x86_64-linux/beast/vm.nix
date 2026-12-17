@@ -10,6 +10,22 @@
       package = pkgs.qemu_kvm;
       runAsRoot = false;
       swtpm.enable = true;
+      # ubuntu-vpn renders its virtio-gpu (virgl) on the host's NVIDIA card.
+      # The proprietary EGL/GBM stack talks to the /dev/nvidia* nodes, not only
+      # to the DRM render node libvirt allows on its own — without them QEMU
+      # dies at startup with "egl: eglInitialize failed: EGL_NOT_INITIALIZED".
+      # The first entries are libvirt's defaults (setting the list replaces
+      # them); `namespaces = []` is the NixOS default for this option.
+      verbatimConfig = ''
+        namespaces = []
+        cgroup_device_acl = [
+          "/dev/null", "/dev/full", "/dev/zero",
+          "/dev/random", "/dev/urandom",
+          "/dev/ptmx", "/dev/userfaultfd",
+          "/dev/nvidiactl", "/dev/nvidia0", "/dev/nvidia-modeset",
+          "/dev/nvidia-uvm", "/dev/nvidia-uvm-tools"
+        ]
+      '';
     };
   };
 

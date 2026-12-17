@@ -69,16 +69,43 @@
     <graphics type="spice" autoport="yes">
       <listen type="address"/>
     </graphics>
-    <!-- QXL rather than virtio-gpu: on UEFI boot simpledrm claims card0 and
-         virtio-gpu lands on card1, which breaks spice-vdagent's display
-         matching (no auto-resize). QXL uses SPICE's direct resize path.
-         Pools enlarged from the 64M/64M/16M defaults: the qxl Xorg DDX
-         null-derefs when a QXL_ALLOC fails, and the small surface pool was
-         exhausted by a resize/blit -> Xorg SIGSEGV (session crash). 256M
-         surface memory gives headroom for 4K + many surfaces. See
-         ../../homelab-docs troubleshooting/ubuntu-vpn-qxl-xorg-segfault.md -->
+    <!-- virgl needs a GL context on the host. egl-headless gives QEMU one on
+         beast's GTX 1060 and reads each frame back into an ordinary surface,
+         which plain SPICE above then ships like any 2D display — so the usual
+         qemu+ssh virt-viewer command keeps working. SPICE's own GL mode
+         (<gl enable="yes"/>, zero-copy dmabuf to a local viewer) was tried
+         first and gave a black window on the proprietary NVIDIA driver.
+         vm.nix lets QEMU reach the /dev/nvidia* nodes behind the render
+         node. -->
+    <graphics type="egl-headless">
+      <gl rendernode="/dev/dri/by-path/pci-0000:01:00.0-render"/>
+    </graphics>
+    <!-- TRIAL: virtio-gpu + virgl, so the guest desktop renders on a GPU
+         instead of llvmpipe.
+         Auto-resize needs help inside the guest, on X11 and Wayland alike. The
+         viewer's window size does arrive (it becomes the connector's preferred
+         mode, with a DRM hotplug event), but virtio-gpu, unlike QXL, has no
+         hotplug_mode_update property, so GNOME never applies it. The guest
+         carries a user service for that, unmanaged by this repo:
+         spice-autoresize.service running ~/.local/bin/spice-autoresize. It
+         re-applies the preferred mode on every display change: with xrandr on
+         X11, through Mutter's DisplayConfig D-Bus API on Wayland
+         (spice-autoresize-wayland).
+         Wayland in the guest also needed GDM's 61-gdm.rules masked
+         (/etc/udev/rules.d/61-gdm.rules -> /dev/null): virtio-gpu comes up as
+         card1 behind simpledrm, which that rule takes for a GPU-passthrough
+         machine and answers with WaylandEnable=false.
+         To go back, restore the QXL model this replaced and drop the
+         egl-headless block above:
+           <model type="qxl" ram="262144" vram="262144" vram64="262144"
+                  vgamem="65536" heads="1" primary="yes"/>
+         Its pools were enlarged from the 64M/64M/16M defaults because the qxl
+         Xorg DDX null-derefs when a QXL_ALLOC fails (Xorg SIGSEGV on
+         resize/blit). -->
     <video>
-      <model type="qxl" ram="262144" vram="262144" vram64="262144" vgamem="65536" heads="1" primary="yes"/>
+      <model type="virtio" heads="1" primary="yes">
+        <acceleration accel3d="yes"/>
+      </model>
     </video>
     <memballoon model="virtio"/>
     <rng model="virtio">
