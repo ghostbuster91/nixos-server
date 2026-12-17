@@ -153,6 +153,17 @@
     # nixos-unstable (libghostty-vt, Rust edition 2024 crates) and that is the
     # combination it is tested with.
     iskra.url = "git+https://git.typesafebrew.dev/kasper/iskra?ref=main";
+
+    # Hex: local voice dictation — hold a key, speak, it pastes. Not in nixpkgs.
+    # Pinned to a release tag rather than `dev`, the default branch, which takes
+    # many automated commits a day; bump the tag by hand. Deliberately not
+    # following our nixpkgs: 26.05's rustc (1.95) is too old for its crates
+    # (oxc wants 1.97). Upstream warns that a Hex built against an *older* glibc
+    # than the system's NVIDIA driver finds no Vulkan adapter and its window
+    # never opens; its own nixos-unstable pin is newer than 26.05, the safe
+    # direction. There is no binary cache, so it builds from source (Rust + C++
+    # inference) and attic-watch-store pushes the result to malina5.
+    hex.url = "github:anomalyco/hex/v3.8.1";
   };
   outputs = inputs@{ flake-parts, ... }:
     flake-parts.lib.mkFlake { inherit inputs; } {

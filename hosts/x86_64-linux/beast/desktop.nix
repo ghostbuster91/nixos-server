@@ -68,6 +68,21 @@
     defaultTerminal = true;
   };
 
+  # Hex, local voice dictation (see the input in flake.nix). The home-manager
+  # module rather than the NixOS one, for its user service: a hold-to-talk
+  # listener is only useful if it is already running, so it starts with GNOME's
+  # graphical-session.target. On GNOME Wayland the shortcut goes through the
+  # GlobalShortcuts portal and the paste through the RemoteDesktop portal, which
+  # asks once to allow keyboard control. Models live in ~/.local/share/hex
+  # (persisted with the rest of the home); fetch one with `hex model install`.
+  home-manager.users.${username} = {
+    imports = [ inputs.hex.homeManagerModules.hex ];
+    programs.hex = {
+      enable = true;
+      autostart = true;
+    };
+  };
+
   environment.persistence."/state" = {
     # Persistent home, reboot-only (NOT backed up — real work lives in git). The
     # shared impermanence module still persists ~/.local/share/zsh_history to
