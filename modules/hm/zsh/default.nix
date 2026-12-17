@@ -100,6 +100,14 @@ in
       }
     ];
     initContent = lib.mkMerge [
+      # Ahead of everything else in .zshrc, including the mkBefore (500) below.
+      (lib.mkOrder 100 ''
+        # zsh itself only reads .zshrc when interactive. Coding agents source it
+        # by hand from a non-interactive shell to copy the aliases and functions,
+        # and then hang on `rm -i`/`cp -i`; give them nothing. The direnv
+        # environment is inherited from the launching shell, so it is unaffected.
+        [[ -o interactive ]] || return 0
+      '')
       (lib.mkOrder 550 ''
         # fix delete key
         bindkey "^[[3~" delete-char
