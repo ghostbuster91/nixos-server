@@ -58,6 +58,16 @@
       antigravity.google-antigravity-cli
     ]
   );
+  # iskra, the main terminal (see the input in flake.nix): GUI, server, CLI,
+  # desktop entry and the zsh OSC 133/7 integration. Its `claudeCode.enable` is
+  # left off — it wraps nixpkgs' claude-code, which the home-manager `claude`
+  # shadows anyway; modules/hm/iskra hands the plugin to that one instead.
+  imports = [ inputs.iskra.nixosModules.default ];
+  programs.iskra = {
+    enable = true;
+    defaultTerminal = true;
+  };
+
   environment.persistence."/state" = {
     # Persistent home, reboot-only (NOT backed up — real work lives in git). The
     # shared impermanence module still persists ~/.local/share/zsh_history to

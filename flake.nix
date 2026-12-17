@@ -113,16 +113,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Parallel development: one git worktree + tmux window per task, with the
-    # agent's status rendered into the window name. Upstream's flake tracks
-    # nixos-unstable, but the package is a plain `rustPlatform.buildRustPackage`
-    # with no toolchain pinning, so following our nixpkgs keeps one rustc in the
-    # closure instead of two.
-    workmux = {
-      url = "github:raine/workmux";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # Prints the public API of any JVM dependency from the terminal, so an agent
     # can look up a signature instead of guessing one. Not in nixpkgs. The flake
     # only fetches the upstream release tarball and autopatchelfs it, so it can
@@ -154,6 +144,15 @@
       url = "github:jacopone/antigravity-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # iskra: Wayland GPU terminal with a built-in persistent multiplexer and a
+    # Claude Code plugin. Lives on our own Forgejo (beast), which has no flake
+    # shorthand, hence `git+https`. git.<ext-domain> resolves only over the
+    # tailnet, so locking/updating this input needs the VPN and beast up.
+    # Deliberately not following our nixpkgs: upstream builds against
+    # nixos-unstable (libghostty-vt, Rust edition 2024 crates) and that is the
+    # combination it is tested with.
+    iskra.url = "git+https://git.typesafebrew.dev/kasper/iskra?ref=main";
   };
   outputs = inputs@{ flake-parts, ... }:
     flake-parts.lib.mkFlake { inherit inputs; } {

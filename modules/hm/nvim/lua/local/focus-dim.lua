@@ -51,6 +51,11 @@ local function undim()
 end
 
 function M.setup()
+    -- iskra dims unfocused panes itself, Neovim's included.
+    if vim.env.TERM_PROGRAM == "iskra" then
+        return
+    end
+
     vim.api.nvim_set_hl(0, "FocusDimOverlay", { bg = "#000000" })
 
     local group = vim.api.nvim_create_augroup("local_focus_dim", { clear = true })

@@ -98,9 +98,10 @@
         inputs.self.homeModules.nvim
         inputs.self.homeModules.nvim-mcp
         inputs.self.homeModules.claudecode
+        inputs.self.homeModules.iskra
+        # Fallback for when iskra misbehaves: alacritty autostarts tmux.
         inputs.self.homeModules.tmux
         inputs.self.homeModules.alacritty
-        inputs.self.homeModules.workmux
       ];
 
       # Desktop-only tooling: beast is the only host anything is developed on.

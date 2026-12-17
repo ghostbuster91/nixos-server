@@ -40,7 +40,7 @@ in
     enable = true;
 
     # This module is what puts the `claude` binary on a host, so the package
-    # choice lives here rather than in ../workmux, which also sets `enable` but
+    # choice lives here rather than in ../iskra, which also sets `enable` but
     # only to stand on its own (`package` is a plain option — defining it twice
     # would be a conflict, not a merge).
     #

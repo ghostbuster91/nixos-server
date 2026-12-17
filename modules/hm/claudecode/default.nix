@@ -1,7 +1,7 @@
 { pkgs, inputs, ... }:
 # Pushes a Neovim selection into Claude: claudecode.nvim runs a WebSocket server
 # inside the editor speaking the VS Code extension protocol, and the Claude CLI
-# connects to it as a client (`claude --ide`, wired up in ../workmux).
+# connects to it as a client (`claude --ide`).
 #
 # The opposite direction to ../nvim-mcp, and the reason both exist. There, Claude
 # spawns the MCP server, which connects *out* to the editor's RPC socket, so
@@ -25,13 +25,12 @@ in
         -- only where there is a project to offer: an nvim opened to read a file
         -- outside any repo (`nvim ~/.claude/CLAUDE.md`, cwd ~) would otherwise
         -- advertise the home directory as a workspace and count against that
-        -- "exactly one" for every session below it. workmux always starts nvim
-        -- inside the worktree, where `.git` is a file rather than a directory —
-        -- `vim.fs.root` finds it either way.
+        -- "exactly one" for every session below it. In a linked worktree `.git`
+        -- is a file rather than a directory — `vim.fs.root` finds it either way.
         ${builtins.readFile ../lib/transient-nvim.lua}
         if not _G.ClaudeNvimTransient() and vim.fs.root(vim.fn.getcwd(), ".git") then
           require("claudecode").setup({
-            -- Claude already has a pane of its own (../workmux), so the plugin
+            -- Claude already has a pane of its own, so the plugin
             -- manages no terminal here. The server and the tools still run.
             terminal = { provider = "none" },
             -- Answer Claude's edits as accepted unchanged instead of opening
@@ -52,15 +51,17 @@ in
           })
 
           -- A send lands in a pane that does not have focus, so follow it over.
-          -- tmux resolves {right-of} against the active pane, which is this
-          -- editor while the keymap runs — the agent pane in ../workmux's
-          -- layout. The plugin's own `focus_after_send` cannot do this: it only
+          -- Both multiplexers resolve "right" against the active pane, which is
+          -- this editor while the keymap runs, so this expects the agent beside
+          -- it. The plugin's own `focus_after_send` cannot do this: it only
           -- knows terminals it opened inside Neovim.
           vim.api.nvim_create_autocmd("User", {
             pattern = "ClaudeCodeSendComplete",
             desc = "Focus the Claude pane after sending to it",
             callback = function()
-              if vim.env.TMUX then
+              if vim.env.TERM_PROGRAM == "iskra" then
+                vim.system({ "iskra", "focus", "right" })
+              elseif vim.env.TMUX then
                 vim.system({ "tmux", "select-pane", "-t", "{right-of}" })
               end
             end,

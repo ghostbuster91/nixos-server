@@ -1,7 +1,8 @@
 local setup = function()
     require("smart-splits").setup({
         at_edge = "wrap",
-        multiplexer_integration = "tmux",
+        -- multiplexer_integration is left to autodetection (TERM_PROGRAM): set to
+        -- "tmux" it logs an error on every start outside tmux.
     })
     vim.keymap.set("n", "<C-Left>", require("smart-splits").resize_left)
     vim.keymap.set("n", "<C-Down>", require("smart-splits").resize_down)

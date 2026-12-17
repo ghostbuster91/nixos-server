@@ -136,7 +136,10 @@ in
       '')
       (lib.mkAfter ''
         # OSC 133 shell integration for Iskra. Must run after `eval "$(starship init zsh)"`
-        # (added by Home Manager at default priority 1000).
+        # (added by Home Manager at default priority 1000). Covers hosts reached over
+        # ssh; where iskra is installed, its NixOS module has already loaded the full
+        # plugin from /etc/zshrc and a second set of hooks would mark prompts twice.
+        if (( ! ''${+_ISKRA_ZSH_LOADED} )); then
         _iskra_precmd() {
           local rc=$?
           if (( _iskra_cmd_running )); then
@@ -151,6 +154,7 @@ in
         }
         precmd_functions+=(_iskra_precmd)
         preexec_functions+=(_iskra_preexec)
+        fi
       '')
     ];
     history = { extended = true; };
