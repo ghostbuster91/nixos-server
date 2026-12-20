@@ -462,6 +462,27 @@
         "type": "github"
       }
     },
+    "home-manager-next": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-next"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797631148,
+        "narHash": "sha256-cZPEolQTyWfSDkPBiGabnE3dWw7KsWiCX39c8V3HKvk=",
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "rev": "5d530c2d34fbaeb586fa426147423f66966a2048",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "ref": "release-26.11",
+        "repo": "home-manager",
+        "type": "github"
+      }
+    },
     "home-manager_2": {
       "inputs": {
         "nixpkgs": [
@@ -547,11 +568,11 @@
         "nixpkgs": "nixpkgs_6"
       },
       "locked": {
-        "lastModified": 1769548169,
-        "narHash": "sha256-03+JxvzmfwRu+5JafM0DLbxgHttOQZkUtDWBmeUkN8Y=",
+        "lastModified": 1797613556,
+        "narHash": "sha256-lKaNbpmwVoKm6Red1AC3L2KWmRzlu0KhtDoz3nF4Xxk=",
         "owner": "nix-community",
         "repo": "impermanence",
-        "rev": "7b1d382faf603b6d264f58627330f9faa5cba149",
+        "rev": "2d2055b71d42671d37737ca52deb45851d4ed51b",
         "type": "github"
       },
       "original": {
@@ -565,11 +586,11 @@
         "nixpkgs": "nixpkgs_7"
       },
       "locked": {
-        "lastModified": 1797350888,
-        "narHash": "sha256-tUATCm9MKOK8ZiLTbDUSgqotwy1g0zcUUgzE6CKCWE0=",
+        "lastModified": 1797754127,
+        "narHash": "sha256-65t/ava0eIKlFPQXIK6y6I/jPBFUEgJlQl7SZR81mw4=",
         "ref": "main",
-        "rev": "66b3ef516bf3e7ad698d809e5e154fdca1179bcc",
-        "revCount": 158,
+        "rev": "5af41e9277d1c3378145a180df7191400b9d14fa",
+        "revCount": 185,
         "type": "git",
         "url": "https://git.typesafebrew.dev/kasper/iskra"
       },
@@ -790,6 +811,22 @@
       "original": {
         "owner": "nix-community",
         "repo": "nixpkgs.lib",
+        "type": "github"
+      }
+    },
+    "nixpkgs-next": {
+      "locked": {
+        "lastModified": 1797538450,
+        "narHash": "sha256-L+QR2/Mrnz3s/osFfYnHwhWvRuLm4gRwi0CdcWtnN8Y=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "d33083e70a19ddc785e800fe616d5458c4651efb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-26.11",
+        "repo": "nixpkgs",
         "type": "github"
       }
     },
@@ -1058,6 +1095,7 @@
         "ghostbuster91-blog": "ghostbuster91-blog",
         "hex": "hex",
         "home-manager": "home-manager_3",
+        "home-manager-next": "home-manager-next",
         "impermanence": "impermanence",
         "iskra": "iskra",
         "llm-agents": "llm-agents",
@@ -1070,6 +1108,7 @@
         "nixpkgs": [
           "nixpkgs-stable"
         ],
+        "nixpkgs-next": "nixpkgs-next",
         "nixpkgs-stable": "nixpkgs-stable",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "nixvirt": "nixvirt",

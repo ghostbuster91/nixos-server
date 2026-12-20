@@ -22,11 +22,13 @@ let
   };
 in
 {
-  # Status, turn and session hooks plus the /iskra:* skills. Passed through
-  # `--plugin-dir`, so ~/.claude/settings.json stays hand-managed.
+  # Status, turn and session hooks plus the /iskra:* skills. home-manager links
+  # it into ~/.claude/skills/iskra as a personal plugin, so
+  # ~/.claude/settings.json stays hand-managed. An attrset, not a list: the
+  # attribute name is the directory name.
   programs.claude-code = {
     enable = true;
-    plugins = [ iskra.claude-plugin ];
+    plugins.iskra = iskra.claude-plugin;
   };
 
   # The same working/done status for Antigravity, which iskra ships no plugin for.

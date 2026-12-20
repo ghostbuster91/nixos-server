@@ -23,6 +23,16 @@
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # The next NixOS release, for migrating the fleet one host at a time
+    # instead of in one bump. The hosts listed in `nextReleaseHosts`
+    # (hosts/x86_64-linux/default.nix) see these as `nixpkgs` and
+    # `home-manager`. Once every host is migrated, point the two inputs above
+    # at this release and drop these.
+    nixpkgs-next.url = "github:nixos/nixpkgs/nixos-26.11";
+    home-manager-next = {
+      url = "github:nix-community/home-manager/release-26.11";
+      inputs.nixpkgs.follows = "nixpkgs-next";
+    };
     disko = {
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";

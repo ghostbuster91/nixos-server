@@ -49,10 +49,11 @@ in
     # binary, so it is both current and the build Anthropic ships.
     package = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.claude-code;
 
-    # Deliberately no `settings` / `context`: the MCP server is injected by
-    # wrapping the claude binary with `--plugin-dir`, so the only thing this
-    # adds under ~/.claude is the skill below — settings.json, CLAUDE.md and
-    # the memory dir stay hand-managed as they are today.
+    # Deliberately no `settings` / `context`: home-manager puts the MCP server
+    # in a personal plugin it links at ~/.claude/skills/claude-code-home-manager
+    # (manifest name `hm`, so the tools are `mcp__plugin_hm_nvim__*`), next to
+    # the skill below — settings.json, CLAUDE.md and the memory dir stay
+    # hand-managed as they are today.
 
     # Teaches Claude that "this line" / "ten fragment" means the cursor or the
     # visual selection in the running Neovim, not something to grep for.
